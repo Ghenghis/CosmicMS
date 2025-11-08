@@ -1,0 +1,44 @@
+-- README_MAXPACK_V83.sql
+--
+-- This collection is a curated "max pack" for v83-style HeavenMS/CosmicMS schemas.
+-- It is designed for:
+--  - Offline / private servers
+--  - Quickly creating end-game / GM / testing characters
+--  - Staying within safe numeric limits to avoid crashes / overflows
+--
+-- Key design rules:
+--  - Never assume extra columns from other forks (no accounts.gm, no buddylist in characters).
+--  - Use characters.sp as '0,0,0,0,0,0,0,0,0,0'.
+--  - Put real SP usage into the skills table.
+--  - Keymaps are required by some forks; clone from a known-good char.
+--  - Inventoryitems.type is explicitly set when inserting.
+--  - All mesos/stat values within 32-bit safe range.
+--
+-- Recommended usage (example):
+--
+-- 1) Create a normal character in-game (e.g., NeoGODspeed).
+-- 2) Run:
+--      SOURCE 00_schema_check.sql;
+--      SOURCE 01_cleanup_god_experiments.sql;      -- once, optional
+--      SOURCE 10_max_template_core_by_name.sql;    -- set @CHAR_NAME
+--      SOURCE 11_keymap_clone_from_template.sql;   -- set @CHAR_NAME, template=Admin
+--      SOURCE 30_skills_max_hero.sql;              -- or job-specific file
+--      SOURCE 40_items_endgame_pack.sql;           -- optional gear/pots
+--
+-- 3) Log in and enjoy your maxed character.
+--
+-- For other jobs:
+--  - Copy 30_skills_max_hero.sql approach into 31-39 files, filling correct skill IDs from your GM Handbook v83.
+--  - Create additional item packs as needed.
+--
+-- NOTE:
+-- This is NOT a 1:1 dump of every SQL used by all forks of HeavenMS/Cosmic.
+-- It is a safe, extensible foundation meant to avoid the "unknown column" and crash issues
+-- you experienced when mixing incompatible SQL sets.
+--
+-- You can extend this pack by:
+--  - Adding more *_skills_max_*.sql for each job.
+--  - Adding more item pack scripts (per job, per role).
+--  - Adding event/boss drop tuning scripts similar to 50_drops_rich_but_safe.sql.
+--
+-- Always run 00_schema_check.sql before applying new scripts and confirm column names match.

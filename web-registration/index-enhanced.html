@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapleStory Registration - Complete Character Setup</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="appearance-styles.css">
+</head>
+<body>
+    <div class="maple-bg">
+        <div class="registration-container">
+            <div class="header">
+                <img src="assets/maple-logo.png" alt="MapleStory" class="logo" onerror="this.style.display='none'">
+                <h1>Create Your MapleStory Account</h1>
+                <p class="subtitle">Complete Registration with Advanced Character Customization</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Account</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Character</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Appearance</span>
+                </div>
+                <div class="step" data-step="4">
+                    <span class="step-number">4</span>
+                    <span class="step-label">Skills</span>
+                </div>
+                <div class="step" data-step="5">
+                    <span class="step-number">5</span>
+                    <span class="step-label">Equipment</span>
+                </div>
+                <div class="step" data-step="6">
+                    <span class="step-number">6</span>
+                    <span class="step-label">Mesos</span>
+                </div>
+                <div class="step" data-step="7">
+                    <span class="step-number">7</span>
+                    <span class="step-label">Confirm</span>
+                </div>
+            </div>
+
+            <form id="registrationForm">
+                <!-- Step 1: Account Information -->
+                <div class="form-step active" data-step="1">
+                    <h2>Account Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" name="username" required 
+                               pattern="[A-Za-z0-9]{4,13}" 
+                               title="4-13 alphanumeric characters"
+                               maxlength="13">
+                        <small>4-13 characters, letters and numbers only</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required minlength="6">
+                        <small>Minimum 6 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthday">Birthday *</label>
+                        <input type="date" id="birthday" name="birthday" required max="2015-01-01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (Optional)</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <button type="button" class="btn-next" onclick="nextStep()">Next: Character Setup</button>
+                </div>
+
+                <!-- Step 2: Character Setup with Advanced Options -->
+                <div class="form-step" data-step="2">
+                    <h2>Character Setup</h2>
+
+                    <div class="form-group">
+                        <label for="charName">Character Name *</label>
+                        <input type="text" id="charName" name="charName" required 
+                               pattern="[A-Za-z]{4,13}" 
+                               title="4-13 letters only"
+                               maxlength="13">
+                        <small>4-13 characters, letters only</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobClass">Starting Class *</label>
+                        <select id="jobClass" name="jobClass" required onchange="updateJobInfo()">
+                            <option value="">-- Select Class --</option>
+                            <option value="0">Beginner</option>
+                            <option value="100">Warrior</option>
+                            <option value="200">Magician</option>
+                            <option value="300">Bowman</option>
+                            <option value="400">Thief</option>
+                            <option value="500">Pirate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="levelMode">Level Mode *</label>
+                        <select id="levelMode" name="levelMode" required onchange="updateLevelOptions()">
+                            <option value="preset">Preset Levels</option>
+                            <option value="custom">Custom Level (1-200)</option>
+                            <option value="max">Max Level (200)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="presetLevelGroup">
+                        <label for="startLevel">Starting Level *</label>
+                        <select id="startLevel" name="startLevel" required onchange="updateSkillPoints()">
+                            <option value="1">Level 1 (Beginner)</option>
+                            <option value="10">Level 10 (Ready for 1st Job)</option>
+                            <option value="30">Level 30 (Ready for 2nd Job)</option>
+                            <option value="70">Level 70 (Ready for 3rd Job)</option>
+                            <option value="120">Level 120 (Ready for 4th Job)</option>
+                            <option value="200">Level 200 (MAX LEVEL)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="customLevelGroup" style="display: none;">
+                        <label for="customLevel">Custom Level (1-200) *</label>
+                        <input type="number" id="customLevel" name="customLevel" min="1" max="200" value="1" onchange="updateSkillPoints()">
+                        <small>Enter any level from 1 to 200</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skillPointMode">Skill Points Mode *</label>
+                        <select id="skillPointMode" name="skillPointMode" onchange="updateSkillPoints()">
+                            <option value="normal">Normal (Based on Level)</option>
+                            <option value="999">999 Skill Points</option>
+                            <option value="9999">9999 Skill Points (UNLIMITED)</option>
+                            <option value="custom">Custom Amount</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="customSPGroup" style="display: none;">
+                        <label for="customSP">Custom Skill Points *</label>
+                        <input type="number" id="customSP" name="customSP" min="0" max="99999" value="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="autoStats" name="autoStats" checked>
+                            Auto-assign stat points for this class
+                        </label>
+                    </div>
+
+                    <div class="job-info" id="jobInfo" style="display: none;">
+                        <h3>Class Information</h3>
+                        <p id="jobDescription"></p>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep()">Next: Appearance</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Character Appearance -->
+                <div class="form-step" data-step="3">
+                    <h2>Customize Appearance</h2>
+                    <p class="info-text">Choose your character's hair, face, and skin color</p>
+
+                    <div class="appearance-section">
+                        <h3>Gender</h3>
+                        <div class="gender-display">
+                            <span id="genderDisplay">Male</span>
+                            <small>(Based on character setup)</small>
+                        </div>
+                    </div>
+
+                    <div class="appearance-section">
+                        <h3>Hair Style</h3>
+                        <div id="hairGrid" class="appearance-grid">
+                            <!-- Hair options populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="appearance-section">
+                        <h3>Face Style</h3>
+                        <div id="faceGrid" class="appearance-grid">
+                            <!-- Face options populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="appearance-section">
+                        <h3>Skin Color</h3>
+                        <div id="skinSelector" class="skin-colors">
+                            <!-- Skin color options populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="appearance-preview">
+                        <h3>Selected Appearance</h3>
+                        <div id="appearanceSummary" class="appearance-summary">
+                            <p><strong>Hair:</strong> <span id="selectedHairName">Not selected</span></p>
+                            <p><strong>Face:</strong> <span id="selectedFaceName">Not selected</span></p>
+                            <p><strong>Skin:</strong> <span id="selectedSkinName">Not selected</span></p>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep()">Next: Skill Setup</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Skill Editor -->
+                <div class="form-step" data-step="4">
+                    <h2>Skill Point Allocation</h2>
+
+                    <div class="skill-points-display">
+                        <div class="points-available">
+                            <span class="label">Available SP:</span>
+                            <span class="value" id="availableSP">0</span>
+                        </div>
+                        <div class="points-used">
+                            <span class="label">Used SP:</span>
+                            <span class="value" id="usedSP">0</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-editor" id="skillEditor">
+                        <p class="info-text">Select a class and level to allocate skill points</p>
+                    </div>
+
+                    <div class="skill-presets">
+                        <h3>Quick Presets</h3>
+                        <button type="button" class="btn-preset" onclick="applyPreset('balanced')">Balanced Build</button>
+                        <button type="button" class="btn-preset" onclick="applyPreset('offensive')">Offensive Build</button>
+                        <button type="button" class="btn-preset" onclick="applyPreset('defensive')">Defensive Build</button>
+                        <button type="button" class="btn-preset" onclick="maxAllSkills()">MAX All Skills</button>
+                        <button type="button" class="btn-preset" onclick="resetSkills()">Reset All</button>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep()">Next: Equipment</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Equipment Editor -->
+                <div class="form-step" data-step="5">
+                    <h2>Equipment & Inventory</h2>
+
+                    <div class="equipment-presets">
+                        <h3>Quick Equipment Sets</h3>
+                        <button type="button" class="btn-preset" onclick="applyEquipmentSet('starter')">Starter Set</button>
+                        <button type="button" class="btn-preset" onclick="applyEquipmentSet('godly')">Godly Set (Best in Slot)</button>
+                        <button type="button" class="btn-preset" onclick="applyEquipmentSet('zakum')">Zakum Set</button>
+                        <button type="button" class="btn-preset" onclick="applyEquipmentSet('custom')">Custom Selection</button>
+                        <button type="button" class="btn-preset" onclick="clearEquipment()">Clear All</button>
+                    </div>
+
+                    <div class="equipment-search">
+                        <input type="text" id="itemSearch" placeholder="Search for items by name or ID..." onkeyup="searchItems()">
+                    </div>
+
+                    <div class="equipment-categories">
+                        <button type="button" class="category-btn active" onclick="filterCategory('all')">All Items</button>
+                        <button type="button" class="category-btn" onclick="filterCategory('weapon')">Weapons</button>
+                        <button type="button" class="category-btn" onclick="filterCategory('armor')">Armor</button>
+                        <button type="button" class="category-btn" onclick="filterCategory('accessory')">Accessories</button>
+                        <button type="button" class="category-btn" onclick="filterCategory('use')">Use Items</button>
+                        <button type="button" class="category-btn" onclick="filterCategory('etc')">ETC Items</button>
+                    </div>
+
+                    <div class="equipment-container">
+                        <div class="equipped-items">
+                            <h3>Currently Equipped</h3>
+                            <div id="equippedList" class="item-list">
+                                <p class="info-text">No items equipped</p>
+                            </div>
+                        </div>
+
+                        <div class="available-items">
+                            <h3>Available Items</h3>
+                            <div id="availableItems" class="item-list scrollable">
+                                <!-- Items populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep()">Next: Mesos</button>
+                    </div>
+                </div>
+
+                <!-- Step 6: Mesos & Currency -->
+                <div class="form-step" data-step="6">
+                    <h2>Mesos & Currency Setup</h2>
+
+                    <div class="currency-display">
+                        <div class="currency-icon">💰</div>
+                        <h3>Starting Mesos</h3>
+                        <div class="current-mesos" id="displayMesos">0</div>
+                    </div>
+
+                    <div class="mesos-presets">
+                        <h3>Quick Mesos Presets</h3>
+                        <button type="button" class="btn-preset-mesos" onclick="setMesos(0)">0 Mesos (Start from scratch)</button>
+                        <button type="button" class="btn-preset-mesos" onclick="setMesos(100000)">100,000 Mesos (Starter)</button>
+                        <button type="button" class="btn-preset-mesos" onclick="setMesos(1000000)">1,000,000 Mesos (1M)</button>
+                        <button type="button" class="btn-preset-mesos" onclick="setMesos(10000000)">10,000,000 Mesos (10M)</button>
+                        <button type="button" class="btn-preset-mesos" onclick="setMesos(100000000)">100,000,000 Mesos (100M)</button>
+                        <button type="button" class="btn-preset-mesos" onclick="setMesos(999999999)">999,999,999 Mesos (MAX)</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customMesos">Custom Mesos Amount</label>
+                        <input type="number" id="customMesos" name="customMesos" min="0" max="999999999" value="0" onchange="updateMesosDisplay()">
+                        <small>Enter any amount from 0 to 999,999,999</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nxCash">NX Cash (Optional)</label>
+                        <input type="number" id="nxCash" name="nxCash" min="0" max="999999999" value="0">
+                        <small>Starting NX Cash for Cash Shop</small>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep()">Next: Confirm</button>
+                    </div>
+                </div>
+
+                <!-- Step 7: Confirmation -->
+                <div class="form-step" data-step="7">
+                    <h2>Confirm Your Registration</h2>
+
+                    <div class="summary-section">
+                        <h3>Account Details</h3>
+                        <div class="summary-item">
+                            <span class="label">Username:</span>
+                            <span class="value" id="summaryUsername"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Email:</span>
+                            <span class="value" id="summaryEmail"></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Character Details</h3>
+                        <div class="summary-item">
+                            <span class="label">Name:</span>
+                            <span class="value" id="summaryCharName"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Class:</span>
+                            <span class="value" id="summaryClass"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Level:</span>
+                            <span class="value" id="summaryLevel"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Skill Points:</span>
+                            <span class="value" id="summarySP"></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Appearance</h3>
+                        <div class="summary-item">
+                            <span class="label">Hair:</span>
+                            <span class="value" id="summaryHair"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Face:</span>
+                            <span class="value" id="summaryFace"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Skin Color:</span>
+                            <span class="value" id="summarySkin"></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Skills Allocated</h3>
+                        <div id="summarySkills"></div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Equipment & Items</h3>
+                        <div id="summaryEquipment"></div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Currency</h3>
+                        <div class="summary-item">
+                            <span class="label">Starting Mesos:</span>
+                            <span class="value" id="summaryMesos"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">NX Cash:</span>
+                            <span class="value" id="summaryNX"></span>
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        <label>
+                            <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                            I agree to the Terms of Service and Privacy Policy
+                        </label>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="submit" class="btn-submit">Create Account</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="message" id="message"></div>
+
+            <div class="footer">
+                <p>Already have an account? Launch MapleStory and login!</p>
+                <p class="server-info">Server: localhost:8484 | v83 Cosmic | Enhanced Registration</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="equipment-data.js"></script>
+    <script src="skills-data.js"></script>
+    <script src="appearance-data.js"></script>
+    <script src="registration-enhanced.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+CREATE TABLE IF NOT EXISTS account_templates (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(64) NOT NULL,
+  code VARCHAR(32) NOT NULL UNIQUE,
+  description VARCHAR(255) DEFAULT '',
+  is_default TINYINT(1) NOT NULL DEFAULT 0,
+  max_chars INT NOT NULL DEFAULT 6,
+  enabled TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS account_template_characters (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  template_id INT NOT NULL,
+  slot INT NOT NULL,
+  job INT NOT NULL,
+  level INT NOT NULL DEFAULT 10,
+  map INT NOT NULL DEFAULT 100000000,
+  str INT NOT NULL DEFAULT 4,
+  dex INT NOT NULL DEFAULT 4,
+  `int` INT NOT NULL DEFAULT 4,
+  luk INT NOT NULL DEFAULT 4,
+  ap INT NOT NULL DEFAULT 0,
+  sp INT NOT NULL DEFAULT 0,
+  mesos INT NOT NULL DEFAULT 0,
+  equip_preset_json TEXT,
+  inventory_preset_json TEXT,
+  CONSTRAINT fk_template
+    FOREIGN KEY (template_id)
+    REFERENCES account_templates (id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>v83 Handbook Editor</title>
+  <style>
+    body {font-family:system-ui,sans-serif;background:#020817;color:#e5e7eb;margin:0;padding:16px;}
+    h1 {margin-bottom:4px;}
+    p {font-size:12px;color:#9ca3af;}
+    .layout {display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:12px;}
+    input,select,textarea {width:100%;padding:6px 8px;margin-bottom:6px;border-radius:8px;border:1px solid #273549;background:#020817;color:#e5e7eb;font-size:11px;}
+    table {width:100%;border-collapse:collapse;font-size:10px;}
+    th,td {border:1px solid #273549;padding:4px 6px;}
+    th {background:#111827;}
+    button {padding:6px 10px;border-radius:8px;border:none;background:#2563eb;color:#f9fafb;font-size:11px;cursor:pointer;margin-right:4px;}
+    button.secondary {background:#374151;}
+    button:hover {background:#1d4ed8;}
+    button.secondary:hover {background:#4b5563;}
+    .pill {display:inline-block;padding:2px 6px;border-radius:999px;background:#111827;font-size:9px;margin:2px;}
+  </style>
+</head>
+<body>
+<h1>v83 Handbook Editor</h1>
+<p>Staff-only tool to search handbook_items, build starter packs, and queue grants for templates or accounts.</p>
+<div class="layout">
+  <div>
+    <h3>Search Items</h3>
+    <input id="q" placeholder="Search by ID or name">
+    <select id="cat">
+      <option value="">All categories</option>
+      <option value="Equip">Equip</option>
+      <option value="Consume">Consume</option>
+      <option value="Etc">Etc</option>
+      <option value="Cash">Cash</option>
+      <option value="Pet">Pet</option>
+    </select>
+    <button onclick="search()">Search</button>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Category</th><th></th></tr></thead>
+      <tbody id="results">
+        <tr><td colspan="4">Hook this to /api/handbook in your admin backend.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h3>Starter Pack Builder</h3>
+    <label>Target Template Code (optional)</label>
+    <input id="tpl" placeholder="e.g. MAXCORE">
+    <label>Target Account Name (optional)</label>
+    <input id="acc" placeholder="for one-off grants">
+    <div id="pack"></div>
+    <button onclick="save()">Generate Payload</button>
+    <div id="status" style="font-size:10px;color:#9ca3af;margin-top:6px;"></div>
+  </div>
+</div>
+<script>
+let pack = [];
+
+function fakeAdd(id, name) {
+  pack.push({id, name});
+  renderPack();
+}
+
+function renderPack() {
+  const div = document.getElementById('pack');
+  if (!pack.length) {
+    div.innerHTML = '<p style="font-size:10px;color:#6b7280;">No items in pack yet.</p>';
+    return;
+  }
+  div.innerHTML = pack.map(p => '<span class="pill">'+p.id+' '+p.name+'</span>').join('');
+}
+
+function search() {
+  // This is intentionally backend-agnostic.
+  // Implement GET /api/handbook?query=&category= to return JSON.
+  document.getElementById('results').innerHTML =
+    '<tr><td colspan="4">Implement server-side search and call it from here.</td></tr>';
+}
+
+function save() {
+  const tpl = document.getElementById('tpl').value.trim();
+  const acc = document.getElementById('acc').value.trim();
+  const status = document.getElementById('status');
+  if (!tpl && !acc) {
+    status.textContent = 'Set a template code or account name.';
+    return;
+  }
+  if (!pack.length) {
+    status.textContent = 'Add items to the pack (via real search results).';
+    return;
+  }
+  const payload = { templateCode: tpl || null, accountName: acc || null, items: pack.map(p => p.id) };
+  status.textContent = 'POST this JSON to your admin API: ' + JSON.stringify(payload);
+}
+</script>
+</body>
+</html>

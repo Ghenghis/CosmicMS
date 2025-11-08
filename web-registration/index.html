@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapleStory Registration - Account & Skill Setup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="maple-bg">
+        <div class="registration-container">
+            <div class="header">
+                <img src="assets/maple-logo.png" alt="MapleStory" class="logo" onerror="this.style.display='none'">
+                <h1>Create Your MapleStory Account</h1>
+                <p class="subtitle">Complete Registration with Skill Setup</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Account</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Character</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Skills</span>
+                </div>
+                <div class="step" data-step="4">
+                    <span class="step-number">4</span>
+                    <span class="step-label">Equipment</span>
+                </div>
+                <div class="step" data-step="5">
+                    <span class="step-number">5</span>
+                    <span class="step-label">Mesos</span>
+                </div>
+                <div class="step" data-step="6">
+                    <span class="step-number">6</span>
+                    <span class="step-label">Confirm</span>
+                </div>
+            </div>
+
+            <form id="registrationForm">
+                <!-- Step 1: Account Information -->
+                <div class="form-step active" data-step="1">
+                    <h2>Account Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" name="username" required 
+                               pattern="[A-Za-z0-9]{4,13}" 
+                               title="4-13 alphanumeric characters"
+                               maxlength="13">
+                        <small>4-13 characters, letters and numbers only</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required minlength="6">
+                        <small>Minimum 6 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthday">Birthday *</label>
+                        <input type="date" id="birthday" name="birthday" required max="2015-01-01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (Optional)</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <button type="button" class="btn-next" onclick="nextStep()">Next: Character Setup</button>
+                </div>
+
+                <!-- Step 2: Character Setup -->
+                <div class="form-step" data-step="2">
+                    <h2>Character Setup</h2>
+
+                    <div class="form-group">
+                        <label for="charName">Character Name *</label>
+                        <input type="text" id="charName" name="charName" required 
+                               pattern="[A-Za-z]{4,13}" 
+                               title="4-13 letters only"
+                               maxlength="13">
+                        <small>4-13 characters, letters only</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobClass">Starting Class *</label>
+                        <select id="jobClass" name="jobClass" required onchange="updateJobInfo()">
+                            <option value="">-- Select Class --</option>
+                            <option value="0">Beginner</option>
+                            <option value="100">Warrior</option>
+                            <option value="200">Magician</option>
+                            <option value="300">Bowman</option>
+                            <option value="400">Thief</option>
+                            <option value="500">Pirate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startLevel">Starting Level *</label>
+                        <select id="startLevel" name="startLevel" required onchange="updateSkillPoints()">
+                            <option value="1">Level 1 (Beginner)</option>
+                            <option value="10">Level 10 (Ready for 1st Job)</option>
+                            <option value="30">Level 30 (Ready for 2nd Job)</option>
+                            <option value="70">Level 70 (Ready for 3rd Job)</option>
+                            <option value="120">Level 120 (Ready for 4th Job)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="autoStats" name="autoStats" checked>
+                            Auto-assign stat points for this class
+                        </label>
+                    </div>
+
+                    <div class="job-info" id="jobInfo" style="display: none;">
+                        <h3>Class Information</h3>
+                        <p id="jobDescription"></p>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep()">Next: Skill Setup</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Skill Editor -->
+                <div class="form-step" data-step="3">
+                    <h2>Skill Point Allocation</h2>
+
+                    <div class="skill-points-display">
+                        <div class="points-available">
+                            <span class="label">Available SP:</span>
+                            <span class="value" id="availableSP">0</span>
+                        </div>
+                        <div class="points-used">
+                            <span class="label">Used SP:</span>
+                            <span class="value" id="usedSP">0</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-editor" id="skillEditor">
+                        <p class="info-text">Select a class and level to allocate skill points</p>
+                    </div>
+
+                    <div class="skill-presets">
+                        <h3>Quick Presets</h3>
+                        <button type="button" class="btn-preset" onclick="applyPreset('balanced')">Balanced Build</button>
+                        <button type="button" class="btn-preset" onclick="applyPreset('offensive')">Offensive Build</button>
+                        <button type="button" class="btn-preset" onclick="applyPreset('defensive')">Defensive Build</button>
+                        <button type="button" class="btn-preset" onclick="resetSkills()">Reset All</button>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="button" class="btn-next" onclick="nextStep()">Next: Confirm</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirmation -->
+                <div class="form-step" data-step="4">
+                    <h2>Confirm Your Registration</h2>
+
+                    <div class="summary-section">
+                        <h3>Account Details</h3>
+                        <div class="summary-item">
+                            <span class="label">Username:</span>
+                            <span class="value" id="summaryUsername"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Email:</span>
+                            <span class="value" id="summaryEmail"></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Character Details</h3>
+                        <div class="summary-item">
+                            <span class="label">Character Name:</span>
+                            <span class="value" id="summaryCharName"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Class:</span>
+                            <span class="value" id="summaryClass"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Starting Level:</span>
+                            <span class="value" id="summaryLevel"></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Skills Allocated</h3>
+                        <div id="summarySkills"></div>
+                    </div>
+
+                    <div class="terms">
+                        <label>
+                            <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                            I agree to the Terms of Service and Privacy Policy
+                        </label>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-back" onclick="prevStep()">Back</button>
+                        <button type="submit" class="btn-submit">Create Account</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="message" id="message"></div>
+
+            <div class="footer">
+                <p>Already have an account? Launch MapleStory and login!</p>
+                <p class="server-info">Server: localhost:8484 | v83 Cosmic</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="skills-data.js"></script>
+    <script src="registration.js"></script>
+</body>
+</html>

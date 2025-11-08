@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS handbook_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  itemId INT NOT NULL,
+  name VARCHAR(128) NOT NULL,
+  category VARCHAR(64) NOT NULL,
+  meta TEXT,
+  UNIQUE KEY uq_item (itemId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS account_handbook_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  account_id INT NOT NULL,
+  itemId INT NOT NULL,
+  source VARCHAR(64) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_acc (account_id),
+  INDEX idx_item (itemId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

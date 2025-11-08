@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cosmic v83 Login</title>
+  <style>
+    body { font-family: system-ui,sans-serif; background:#020817; color:#e5e7eb; }
+    .wrap { max-width:420px; margin:40px auto; padding:24px; border-radius:16px; background:#0f172a; box-shadow:0 18px 45px rgba(0,0,0,.5);}
+    label { display:block; margin-bottom:6px; font-size:12px; color:#9ca3af;}
+    input,select { width:100%; padding:8px 10px; margin-bottom:12px; border-radius:10px; border:1px solid #273549; background:#020817; color:#e5e7eb;}
+    button { width:100%; padding:10px; border:none; border-radius:10px; background:#2563eb; color:#f9fafb; font-weight:600; cursor:pointer;}
+    button:hover { background:#1d4ed8;}
+    .hint { font-size:10px; color:#6b7280; margin-top:-6px; margin-bottom:10px;}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h2>Cosmic v83 Login</h2>
+  <form id="login-form" method="post" action="/login">
+    <label>Username</label>
+    <input id="username" name="user" required>
+    <label>Password</label>
+    <input id="password" name="password" type="password" required>
+    <label>Account Template (applies on first successful login)</label>
+    <select id="template" name="template">
+      <option value="">Use server default</option>
+      <option value="MAXCORE">Maxed-Multi-Core (Dev/Test)</option>
+      <!-- Add more templates mapped to account_templates.code -->
+    </select>
+    <div class="hint">Template choice is only read when creating a brand new account.</div>
+    <button type="submit">Login</button>
+  </form>
+</div>
+<script>
+document.getElementById('login-form').addEventListener('submit', function() {
+  var u = document.getElementById('username');
+  var t = document.getElementById('template').value.trim();
+  if (t && u.value.indexOf('#') === -1) {
+    u.value = u.value + '#' + t;
+  }
+});
+</script>
+</body>
+</html>

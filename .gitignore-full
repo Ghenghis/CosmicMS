@@ -1,0 +1,33 @@
+# Full Project .gitignore - Keep most files, exclude only massive/sensitive items
+
+# Node modules (too large)
+node_modules/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Git files
+.git/
+.gitattributes
+
+# Very large client files (keep smaller ones)
+*.wz
+# Note: Keeping .exe and .dll as they may be needed

@@ -1,0 +1,109 @@
+=================================================================
+MAPLESTORY CLIENT HEX EDIT LOG
+=================================================================
+Use this file to track your hex edits and test results.
+Update after each edit!
+
+=================================================================
+EDIT #1: PIC Removal (Character Selection Popup)
+=================================================================
+Date: ___________
+Offset: ___________
+Changed From: 74 ?? → EB ??
+Changed To: ___________
+
+TEST RESULTS:
+[ ] Exe launches
+[ ] Connects to server
+[ ] Login works
+[ ] Character list appears
+[ ] NO PIC POPUP (this is the goal!)
+[ ] Character loads into game
+[ ] Can move/attack
+
+Result: ☐ SUCCESS  ☐ FAILED  ☐ BROKE EXE
+
+Notes:
+_________________________________________________________________
+_________________________________________________________________
+
+
+=================================================================
+EDIT #2: PIN Removal (Login Popup)
+=================================================================
+Date: ___________
+Offset: ___________
+Changed From: 75 ?? → EB ??
+Changed To: ___________
+
+TEST RESULTS:
+[ ] Exe launches
+[ ] Connects to server
+[ ] NO PIN POPUP (this is the goal!)
+[ ] Login works
+[ ] Character list appears
+[ ] Character loads into game
+[ ] Can move/attack
+
+Result: ☐ SUCCESS  ☐ FAILED  ☐ BROKE EXE
+
+Notes:
+_________________________________________________________________
+_________________________________________________________________
+
+
+=================================================================
+EDIT #3: Server IP Change (Optional)
+=================================================================
+Date: ___________
+Offset 1: ___________
+Offset 2: ___________
+Offset 3: ___________
+Changed From: 127.0.0.1
+Changed To: ___________
+
+TEST RESULTS:
+[ ] Exe launches
+[ ] Connects to NEW server IP
+[ ] Login works
+[ ] Character list appears
+[ ] Character loads into game
+[ ] Can move/attack
+
+Result: ☐ SUCCESS  ☐ FAILED  ☐ BROKE EXE
+
+Notes:
+_________________________________________________________________
+_________________________________________________________________
+
+
+=================================================================
+ADDITIONAL EDITS
+=================================================================
+
+Edit #4: ___________
+Date: ___________
+What: ___________
+Result: ___________
+
+Edit #5: ___________
+Date: ___________
+What: ___________
+Result: ___________
+
+
+=================================================================
+FINAL WORKING CONFIGURATION
+=================================================================
+Total successful edits: ___________
+Client version: v83
+Final features:
+[ ] PIC disabled
+[ ] PIN disabled
+[ ] Custom IP: ___________
+[ ] Other: ___________
+
+Last tested: ___________
+Status: ___________
+
+=================================================================

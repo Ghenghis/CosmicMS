@@ -1,0 +1,203 @@
+# CosmicMS Character Maxing - Git Ignore
+
+# ============================================
+# EXCLUDE - Outdated/Experimental Files
+# ============================================
+
+# Old SQL experiments (replaced by sql_maxpack_v83_v2)
+sql/
+!sql/.gitkeep
+
+# Old maxpack versions
+sql_maxpack_v83_full/
+sql_maxpack_v83/
+
+# Server source code (too large, users download separately)
+backup-zips/
+Cosmic-master/
+
+# Web registration (separate project, not part of character maxing)
+web-registration/
+ui/
+server/
+
+# Docs - exclude specific files (keep only 4 essential)
+docs/00-MODMENU-INDEX.md
+docs/01-Architecture-and-Guardrails.md
+docs/02-DB-Schema-and-Migrations.md
+docs/03-Backend-Integration-Java.md
+docs/04-InGame-Features-Account-Manager.md
+docs/05-Client-UI-Template-Selector.md
+docs/06-Admin-and-Audit.md
+docs/07-Handbook-Editor-and-Item-Integration.md
+docs/08-Tools-and-Automation-Integration.md
+docs/09-Windsurf-Playbook.md
+docs/10-ModMenu-Completion-Plan.md
+docs/11-ModMenu-Task1-Frontend.md
+docs/12-ModMenu-Task2-Backend.md
+docs/13-ModMenu-Task3-CSS.md
+docs/14-ModMenu-Task4-Testing.md
+docs/AUTOMATION_TOOLS_SETUP.md
+docs/HEX_EDIT_GUIDE_STEP_BY_STEP.md
+docs/MODMENU_PHASE2_PLAN.md
+docs/REMOVE_PIC_FROM_CLIENT.md
+docs/REMOVE_PIN_GUIDE.md
+docs/TIMELAPSE_INJECTION_GUIDE.md
+docs/TIMELAPSE_QUICKSTART.md
+docs/ULTIMATE_GOD_ACCOUNTS.md
+
+# Scripts - exclude all except essential 4
+scripts/*
+!scripts/run-sql.ps1
+!scripts/max-neogodspeed-v2.ps1
+!scripts/verify-and-test-nx.ps1
+!scripts/restart-cosmic-server.ps1
+
+# Setup scripts (one-time use)
+git-setup-and-push.ps1
+
+# Personal notes and experiments
+notes/
+experiments/
+test-characters/
+
+# Personal markdown files (not documentation)
+Chat.md
+todo.md
+scratch.md
+personal-notes.md
+WHAT_TO_INCLUDE.md
+GITHUB_READY.md
+CLIENT_CONNECTION_GUIDE.md
+DOCUMENTATION_INDEX.md
+INTEGRATION_COMPLETE.md
+INTEGRATION_STATUS.md
+MODMENU.md
+MODMENU_GRANDMASTER.md
+PATCH.md
+PROJECT_PROGRESS.md
+QUICK_REFERENCE.md
+QUICK_START.md
+SAFE_MAXED_ACCOUNT_GUIDE.md
+SAFE_TESTING_APPROACH.txt
+SERVER_READY.md
+SETUP_COMPLETE.md
+Start_Here.md
+TIMELAPSE_BUILD_STATUS.md
+PIC_AND_PIN_BOTH_DISABLED.txt
+PIN_REMOVAL_COMPLETE.txt
+RESTART_SERVER_AFTER_PIN_CHANGE.bat
+hex_edit_log.txt
+AUTOMATED_HEX_PATCHING_README.txt
+GM Handbook v83 (1).txt
+
+# MapleStory client files (users already have these)
+*.wz
+*.exe
+*.dll
+*.acm
+
+# Specific .txt files to exclude (not all .txt)
+docker-compose.yml
+
+# ============================================
+# EXCLUDE - Sensitive Information
+# ============================================
+
+*.env
+.env.local
+.env.*.local
+config.yaml
+*password*
+*secret*
+cosmicRoot*
+
+# ============================================
+# EXCLUDE - Database & Server Runtime
+# ============================================
+
+*.sql.backup
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+docker-volumes/
+mysql-data/
+*.pid
+
+# ============================================
+# EXCLUDE - Build & Compiled Files
+# ============================================
+
+target/
+build/
+dist/
+*.class
+*.jar
+*.war
+*.exe
+*.dll
+*.so
+*.dylib
+
+# ============================================
+# EXCLUDE - IDE & Editor
+# ============================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================
+# EXCLUDE - OS Files
+# ============================================
+
+# Windows
+desktop.ini
+$RECYCLE.BIN/
+Thumbs.db
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+ehthumbs.db
+
+# ============================================
+# EXCLUDE - Dependencies & Testing
+# ============================================
+
+node_modules/
+npm-debug.log
+yarn-error.log
+test-output/
+*.test
+coverage/
+
+# ============================================
+# EXCLUDE - Temporary Files
+# ============================================
+
+temp/
+tmp/
+*.tmp
+*.bak
+*.cache
+
+# ============================================
+# KEEP - Documentation
+# ============================================
+
+!README.md
+!*/README.md
+!LICENSE
+!CONTRIBUTING.md
+!docs/*.md
+!.github/
